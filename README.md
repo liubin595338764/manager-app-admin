@@ -1,40 +1,39 @@
-# manager-app-admin-api
+# manager-app Monorepo
 
-App 版本管理后台 API，技术栈为 Fastify + Swagger + MySQL。
+这个仓库采用 `pnpm workspace` 管理前后端：
 
-## 接口前缀
+- `apps/api`：Fastify + MySQL 的 API 服务
+- `apps/admin-web`：Vue3 + Vite 的管理后台前端
 
-- 管理后台 API：`/admin-api`
-- App 客户端 API：`/api`
-- Swagger UI：`/docs`
-
-## 本地启动
+## 快速开始
 
 ```bash
 pnpm install
-cp .env.example .env
 pnpm dev
 ```
 
-服务启动不要求 MySQL 立即可用；调用业务接口时才会访问数据库。
-
-## 数据库初始化
-
-先创建数据库，再执行：
+## 常用命令
 
 ```bash
-mysql -h 127.0.0.1 -P 3306 -u root -p manager_app_admin < db/migrations/001_init.sql
+# 仅启动后端
+pnpm dev:api
+
+# 仅启动前端
+pnpm dev:web
+
+# 全量构建
+pnpm build
+
+# 运行后端测试
+pnpm test
 ```
 
-默认管理员：
+## 目录结构
 
-- username：`admin`
-- password：`admin123`
-
-## 核心规则
-
-- 管理员密码第一版不使用 bcrypt，按需求使用明文字段比对。
-- 版本比较只使用 `buildNumber`，不比较 `versionName` 字符串。
-- 版本检查先查精确渠道，再查 `channel=all` 兜底版本。
-- `currentBuild < minSupportedBuild` 时强制更新。
-- 已发布版本不能直接删除，需要先下线。
+```text
+apps/
+  api/
+  admin-web/
+packages/
+scripts/
+```

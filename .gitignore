@@ -1,7 +1,13 @@
 node_modules
-dist
-.env
 .DS_Store
 coverage
 npm-debug.log
-pnpm-lock.yaml
+
+# workspace outputs
+dist
+apps/*/dist
+apps/*/node_modules
+
+# local env files
+.env
+apps/*/.env

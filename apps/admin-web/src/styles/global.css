@@ -1,0 +1,68 @@
+/* 定义全局外层布局样式，PrimeVue 组件负责内部控件视觉。 */
+:root {
+  color-scheme: light;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #edf5ff 0%, #fff8ef 100%);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.main-menu {
+  border-radius: 12px;
+}
+
+.main-content {
+  display: grid;
+  gap: 16px;
+}
+
+.status-row {
+  margin-top: 12px;
+}
+
+.login-card {
+  max-width: 460px;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+}
+
+.field-group {
+  display: grid;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 14px;
+  color: #4b5563;
+}

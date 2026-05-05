@@ -1,34 +1,15 @@
 {
-  "name": "manager-app-admin-api",
+  "name": "manager-app-monorepo",
+  "private": true,
   "version": "1.0.0",
-  "description": "App version management API built with Fastify, Swagger and MySQL.",
-  "main": "dist/app.js",
+  "packageManager": "pnpm@10.16.0",
   "scripts": {
-    "build:ts": "tsc",
-    "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js",
-    "test": "npm run build:ts && node --test dist/test/**/*.test.js"
-  },
-  "keywords": [
-    "fastify",
-    "swagger",
-    "mysql",
-    "app-version"
-  ],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@fastify/jwt": "^9.1.0",
-    "@fastify/swagger": "^9.7.0",
-    "@fastify/swagger-ui": "^5.2.6",
-    "dotenv": "^17.4.2",
-    "fastify": "^5.8.5",
-    "fastify-plugin": "^5.1.0",
-    "mysql2": "^3.15.3"
-  },
-  "devDependencies": {
-    "@types/node": "^25.0.3",
-    "tsx": "^4.20.6",
-    "typescript": "^5.9.3"
+    "dev": "pnpm -r --parallel --filter ./apps/api --filter ./apps/admin-web dev",
+    "dev:api": "pnpm --filter ./apps/api dev",
+    "dev:web": "pnpm --filter ./apps/admin-web dev",
+    "build": "pnpm -r --filter ./apps/api --filter ./apps/admin-web build",
+    "build:api": "pnpm --filter ./apps/api build",
+    "build:web": "pnpm --filter ./apps/admin-web build",
+    "test": "pnpm --filter ./apps/api test"
   }
 }
