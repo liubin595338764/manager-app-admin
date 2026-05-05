@@ -1,60 +1,120 @@
-/* 定义全局外层布局样式，PrimeVue 组件负责内部控件视觉。 */
+/* 全局主题基线，页面风格由 PrimeVue 组件与布局样式共同构成。 */
 :root {
   color-scheme: light;
   font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 通过降低基准字号，让 PrimeVue 控件整体尺寸下调一档。 */
+html {
+  font-size: 14px;
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(120deg, #edf5ff 0%, #fff8ef 100%);
-}
-
+html,
+body,
 #app {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 0% 0%, #e8f2ff 0%, #f7f9fc 45%, #fff7ee 100%);
+}
+
+/* 为 PrimeVue 组件设置统一字体基线，避免局部组件看起来过大。 */
+.p-component {
+  font-size: 0.95rem;
+}
+
+.admin-layout {
   min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
 }
 
-.app-shell {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 24px;
+.admin-header {
+  width: 100%;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffffcc;
+  border-bottom: 1px solid #e5e7eb;
+  backdrop-filter: blur(6px);
 }
 
-.topbar {
+.header-brand h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #111827;
+}
+
+.header-brand p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.admin-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.admin-sidebar {
+  padding: 16px;
+  border-right: 1px solid #e5e7eb;
+  background: #ffffffb3;
+}
+
+.side-menu {
+  width: 100%;
+}
+
+.admin-main {
+  min-width: 0;
+  padding: 20px;
+}
+
+.page-section {
+  width: 100%;
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.form-grid {
   display: grid;
   gap: 12px;
-  margin-bottom: 24px;
 }
 
-.topbar h1 {
-  margin: 0;
-  color: #1f2937;
-}
-
-.main-menu {
-  border-radius: 12px;
-}
-
-.main-content {
-  display: grid;
-  gap: 16px;
-}
-
-.status-row {
-  margin-top: 12px;
-}
-
-.login-card {
-  max-width: 460px;
-}
-
-.login-form {
-  display: grid;
-  gap: 16px;
+.form-grid-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .field-group {
@@ -63,6 +123,67 @@ body {
 }
 
 .field-group label {
-  font-size: 14px;
   color: #4b5563;
+  font-size: 14px;
+}
+
+.field-group-full {
+  grid-column: 1 / -1;
+}
+
+.url-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.url-text {
+  display: inline-block;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: min(460px, 100%);
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+}
+
+.force-update-banner {
+  margin-top: 10px;
+}
+
+.force-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .admin-body {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .form-grid-2col {
+    grid-template-columns: 1fr;
+  }
 }

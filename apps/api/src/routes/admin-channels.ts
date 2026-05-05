@@ -1,7 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify'
 import { apiResponseSchema, authSecurity, emptyDataSchema, successSchema } from '../schema'
 import { fail, ok, readString, sendApiError } from '../http'
-import { changeChannelStatus, createManagedChannel, listManagedChannels, updateManagedChannel } from '../services'
+import { changeChannelStatus, createManagedChannel, initDefaultChannelsForApp, listManagedChannels, updateManagedChannel } from '../services'
 import { readEnableStatus, readId, readPlatform } from './helpers'
 
 export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
@@ -65,6 +65,26 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
         fallbackUrl: readString(request.body, 'fallbackUrl'),
         status
       }))
+    } catch (error) {
+      return sendApiError(request, reply, error)
+    }
+  })
+
+  fastify.post('/admin-api/apps/:appId/channels/init-default', {
+    schema: {
+      tags: ['AdminChannels'],
+      summary: '初始化默认渠道',
+      security: authSecurity,
+      response: { 200: apiResponseSchema(emptyDataSchema) }
+    },
+    preHandler: fastify.authenticateAdmin
+  }, async (request, reply) => {
+    const appId = readId(request, reply, 'appId')
+    if (typeof appId !== 'number') return appId
+
+    try {
+      // 一次性补齐文档约定的默认渠道，前端可多次触发且不会重复创建。
+      return ok(request, await initDefaultChannelsForApp(appId))
     } catch (error) {
       return sendApiError(request, reply, error)
     }

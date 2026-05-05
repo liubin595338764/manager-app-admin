@@ -1,37 +1,8 @@
 <template>
-  <div class="app-shell">
-    <header class="topbar">
-      <h1>Manager Admin</h1>
-      <Menubar :model="menuItems" class="main-menu" />
-    </header>
-    <main class="main-content">
-      <RouterView />
-    </main>
-  </div>
+  <!-- 根组件只保留路由出口，具体布局交由各页面路由控制。 -->
+  <RouterView />
 </template>
 
 <script setup lang="ts">
-import Menubar from 'primevue/menubar'
-import { computed } from 'vue'
-import { useRouter } from 'vue-router'
-
-// 顶部菜单通过路由跳转，保持页面导航入口统一。
-const router = useRouter()
-
-const menuItems = computed(() => [
-  {
-    label: '首页',
-    icon: 'pi pi-home',
-    command: () => {
-      void router.push('/')
-    }
-  },
-  {
-    label: '登录',
-    icon: 'pi pi-sign-in',
-    command: () => {
-      void router.push('/login')
-    }
-  }
-])
+// 这里不放业务逻辑，避免全局状态和布局耦合。
 </script>

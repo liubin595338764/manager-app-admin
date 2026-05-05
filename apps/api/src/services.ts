@@ -138,6 +138,52 @@ export async function listManagedChannels (filters: { appId: number, platform?: 
   return listChannels(filters)
 }
 
+export async function initDefaultChannelsForApp (appId: number) {
+  // 初始化前先校验 App 是否存在，避免创建无效的孤立渠道数据。
+  await ensureAppExists(appId)
+
+  const defaults: Array<{ platform: Platform, channelCode: string, channelName: string }> = [
+    { platform: 'ios', channelCode: 'appstore', channelName: 'App Store' },
+    { platform: 'android', channelCode: 'all', channelName: 'Android 通用渠道' },
+    { platform: 'android', channelCode: 'huawei', channelName: '华为应用市场' },
+    { platform: 'android', channelCode: 'xiaomi', channelName: '小米应用商店' },
+    { platform: 'android', channelCode: 'oppo', channelName: 'OPPO 软件商店' },
+    { platform: 'android', channelCode: 'vivo', channelName: 'vivo 应用商店' },
+    { platform: 'android', channelCode: 'yingyongbao', channelName: '应用宝' },
+    { platform: 'android', channelCode: 'official', channelName: '官网渠道' },
+    { platform: 'harmonyos', channelCode: 'huawei', channelName: '华为应用市场（鸿蒙）' }
+  ]
+
+  let created = 0
+  let skipped = 0
+
+  for (const channel of defaults) {
+    const exists = await findChannelByKey(appId, channel.platform, channel.channelCode)
+
+    // 已存在的默认渠道不重复创建，确保接口可幂等重试。
+    if (exists) {
+      skipped += 1
+      continue
+    }
+
+    await createChannel({
+      appId,
+      platform: channel.platform,
+      channelCode: channel.channelCode,
+      channelName: channel.channelName,
+      status: 'enabled'
+    })
+    created += 1
+  }
+
+  return {
+    created,
+    skipped,
+    // 返回最新渠道列表，方便前端初始化后直接刷新展示。
+    items: await listChannels({ appId })
+  }
+}
+
 export async function createManagedVersion (payload: VersionMutationPayload & { appId: number, platform: Platform, channelCode: string }) {
   await ensureAppExists(payload.appId)
   validateVersionPayload(payload)

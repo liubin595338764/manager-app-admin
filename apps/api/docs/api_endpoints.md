@@ -16,6 +16,7 @@
 
 - `GET /admin-api/apps/:appId/channels`
 - `POST /admin-api/apps/:appId/channels`
+- `POST /admin-api/apps/:appId/channels/init-default`
 - `PUT /admin-api/channels/:channelId`
 - `POST /admin-api/channels/:channelId/enable`
 - `POST /admin-api/channels/:channelId/disable`
