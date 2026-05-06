@@ -2,7 +2,7 @@
   "name": "manager-app-monorepo",
   "private": true,
   "version": "1.0.0",
-  "packageManager": "pnpm@10.16.0",
+  "packageManager": "pnpm",
   "scripts": {
     "dev": "pnpm -r --parallel --filter ./apps/api --filter ./apps/admin-web dev",
     "dev:api": "pnpm --filter ./apps/api dev",
