@@ -9,10 +9,10 @@ module.exports = {
     {
       // PM2 中展示的应用名，便于运维识别。
       name: 'manager-app-admin-api',
-      // 在仓库根目录执行，script 使用相对根目录路径。
-      cwd: __dirname,
-      // 启动 API 编译后的入口文件。
-      script: 'apps/api/dist/src/server.js',
+      // 在 apps/api 目录执行，确保 dotenv 默认读取 apps/api/.env。
+      cwd: `${__dirname}/apps/api`,
+      // 启动 API 编译后的入口文件（相对 cwd）。
+      script: 'dist/src/server.js',
       // API 服务建议使用单进程 fork 模式。
       exec_mode: 'fork',
       instances: 1,
