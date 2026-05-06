@@ -42,3 +42,8 @@ mysql -h 127.0.0.1 -P 3306 -u root -p manager_app_admin < db/migrations/001_init
 - 版本检查先查精确渠道，再查 `channel=all` 兜底版本。
 - `currentBuild < minSupportedBuild` 时强制更新。
 - 已发布版本不能直接删除，需要先下线。
+
+## 接口契约文档
+
+- 接口清单与字段说明：`apps/api/docs/api_endpoints.md`
+- Swagger schema 维护规范：`apps/api/docs/swagger_schema_maintenance.md`

@@ -1,5 +1,16 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { apiResponseSchema, authSecurity, emptyDataSchema, successSchema } from '../schema'
+import {
+  apiResponseSchema,
+  appIdParamsSchema,
+  authSecurity,
+  createVersionBodySchema,
+  successSchema,
+  versionIdParamsSchema,
+  versionListDataSchema,
+  versionListQuerySchema,
+  versionMutationDataSchema,
+  updateVersionBodySchema
+} from '../schema'
 import { fail, ok, readNumber, readString, sendApiError } from '../http'
 import { createManagedVersion, deleteManagedVersion, listManagedVersions, offlineManagedVersion, publishManagedVersion, updateManagedVersion } from '../services'
 import { readId, readPlatform, readVersionPayload, readVersionStatus } from './helpers'
@@ -10,7 +21,10 @@ export const adminVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminVersions'],
       summary: '版本列表',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      // 版本管理接口补齐契约声明，便于 Swagger 展示完整筛选条件与结果字段。
+      params: appIdParamsSchema,
+      querystring: versionListQuerySchema,
+      response: { 200: apiResponseSchema(versionListDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -38,7 +52,9 @@ export const adminVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminVersions'],
       summary: '新增版本',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      params: appIdParamsSchema,
+      body: createVersionBodySchema,
+      response: { 200: apiResponseSchema(versionMutationDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -65,7 +81,9 @@ export const adminVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminVersions'],
       summary: '编辑版本',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      params: versionIdParamsSchema,
+      body: updateVersionBodySchema,
+      response: { 200: apiResponseSchema(versionMutationDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -89,6 +107,7 @@ export const adminVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminVersions'],
       summary: '发布版本',
       security: authSecurity,
+      params: versionIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin
@@ -109,6 +128,7 @@ export const adminVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminVersions'],
       summary: '下线版本',
       security: authSecurity,
+      params: versionIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin
@@ -129,6 +149,7 @@ export const adminVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminVersions'],
       summary: '删除版本',
       security: authSecurity,
+      params: versionIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin

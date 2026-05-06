@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { apiResponseSchema, emptyDataSchema } from '../schema'
+import { adminLoginBodySchema, adminLoginDataSchema, apiResponseSchema } from '../schema'
 import { fail, ok, readString, sendApiError } from '../http'
 import { loginAdmin } from '../services'
 
@@ -8,16 +8,10 @@ export const adminAuthRoutes: FastifyPluginAsync = async (fastify) => {
     schema: {
       tags: ['AdminAuth'],
       summary: '管理员登录',
-      body: {
-        type: 'object',
-        required: ['username', 'password'],
-        properties: {
-          username: { type: 'string' },
-          password: { type: 'string' }
-        }
-      },
+      // 登录接口显式声明入参与出参，确保 Swagger 可直接用于前后端联调。
+      body: adminLoginBodySchema,
       response: {
-        200: apiResponseSchema(emptyDataSchema)
+        200: apiResponseSchema(adminLoginDataSchema)
       }
     }
   }, async (request, reply) => {

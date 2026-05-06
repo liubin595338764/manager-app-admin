@@ -41,3 +41,12 @@
 ## 代码注释
 
 新增代码需要保留必要注释，重点解释业务规则、兜底逻辑、鉴权逻辑和不直观的边界处理。
+
+## Swagger Schema 维护
+
+- 每个接口都必须补齐 `params`、`querystring`、`body`、`response` 中实际使用到的 schema 字段。
+- 禁止只写笼统 `response` 占位，必须明确 `data` 的具体结构和字段语义。
+- 新增或修改接口后，必须同步更新：
+  - `apps/api/src/schema.ts`
+  - `apps/api/docs/api_endpoints.md`
+- 详细流程和 PR 清单见 `apps/api/docs/swagger_schema_maintenance.md`。

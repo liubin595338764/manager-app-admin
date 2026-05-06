@@ -1,5 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { apiResponseSchema, emptyDataSchema } from '../schema'
+import { apiResponseSchema, appVersionCheckDataSchema, appVersionCheckQuerySchema } from '../schema'
 import { fail, ok, readNumber, readString, sendApiError } from '../http'
 import { checkVersion } from '../services'
 import { readPlatform } from './helpers'
@@ -10,7 +10,9 @@ export const appVersionRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AppVersion'],
       summary: 'App 版本检查',
       description: '优先匹配 appKey + platform + channel 的已发布版本，未命中时回退 channel=all。',
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      // 客户端版本检查接口补齐 query 与返回体字段，方便客户端按文档对接。
+      querystring: appVersionCheckQuerySchema,
+      response: { 200: apiResponseSchema(appVersionCheckDataSchema) }
     }
   }, async (request, reply) => {
     const appKey = readString(request.query, 'appKey')

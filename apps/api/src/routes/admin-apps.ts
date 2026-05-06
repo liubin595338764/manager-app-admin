@@ -1,5 +1,15 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { apiResponseSchema, authSecurity, emptyDataSchema, successSchema } from '../schema'
+import {
+  apiResponseSchema,
+  appIdParamsSchema,
+  appListDataSchema,
+  appListQuerySchema,
+  appMutationDataSchema,
+  authSecurity,
+  createAppBodySchema,
+  successSchema,
+  updateAppBodySchema
+} from '../schema'
 import { fail, ok, readString, sendApiError } from '../http'
 import { changeAppStatus, createManagedApp, listManagedApps, updateManagedApp } from '../services'
 import { readEnableStatus, readId } from './helpers'
@@ -10,7 +20,9 @@ export const adminAppRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminApps'],
       summary: 'App 列表',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      // 列表接口补齐 query 与 response schema，Swagger 可直接看到筛选参数和返回结构。
+      querystring: appListQuerySchema,
+      response: { 200: apiResponseSchema(appListDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request) => {
@@ -28,7 +40,8 @@ export const adminAppRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminApps'],
       summary: '新增 App',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      body: createAppBodySchema,
+      response: { 200: apiResponseSchema(appMutationDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -57,7 +70,9 @@ export const adminAppRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminApps'],
       summary: '编辑 App',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      params: appIdParamsSchema,
+      body: updateAppBodySchema,
+      response: { 200: apiResponseSchema(appMutationDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -86,6 +101,7 @@ export const adminAppRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminApps'],
       summary: '启用 App',
       security: authSecurity,
+      params: appIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin
@@ -106,6 +122,7 @@ export const adminAppRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminApps'],
       summary: '禁用 App',
       security: authSecurity,
+      params: appIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin

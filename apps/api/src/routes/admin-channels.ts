@@ -1,5 +1,17 @@
 import type { FastifyPluginAsync } from 'fastify'
-import { apiResponseSchema, authSecurity, emptyDataSchema, successSchema } from '../schema'
+import {
+  apiResponseSchema,
+  appIdParamsSchema,
+  authSecurity,
+  channelIdParamsSchema,
+  channelListDataSchema,
+  channelListQuerySchema,
+  channelMutationDataSchema,
+  createChannelBodySchema,
+  initDefaultChannelsDataSchema,
+  successSchema,
+  updateChannelBodySchema
+} from '../schema'
 import { fail, ok, readString, sendApiError } from '../http'
 import { changeChannelStatus, createManagedChannel, initDefaultChannelsForApp, listManagedChannels, updateManagedChannel } from '../services'
 import { readEnableStatus, readId, readPlatform } from './helpers'
@@ -10,7 +22,10 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminChannels'],
       summary: '渠道列表',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      // 渠道相关接口统一声明 params/query/response，避免 Swagger 中参数语义缺失。
+      params: appIdParamsSchema,
+      querystring: channelListQuerySchema,
+      response: { 200: apiResponseSchema(channelListDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -36,7 +51,9 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminChannels'],
       summary: '新增渠道',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      params: appIdParamsSchema,
+      body: createChannelBodySchema,
+      response: { 200: apiResponseSchema(channelMutationDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -75,7 +92,8 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminChannels'],
       summary: '初始化默认渠道',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      params: appIdParamsSchema,
+      response: { 200: apiResponseSchema(initDefaultChannelsDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -95,7 +113,9 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminChannels'],
       summary: '编辑渠道',
       security: authSecurity,
-      response: { 200: apiResponseSchema(emptyDataSchema) }
+      params: channelIdParamsSchema,
+      body: updateChannelBodySchema,
+      response: { 200: apiResponseSchema(channelMutationDataSchema) }
     },
     preHandler: fastify.authenticateAdmin
   }, async (request, reply) => {
@@ -126,6 +146,7 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminChannels'],
       summary: '启用渠道',
       security: authSecurity,
+      params: channelIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin
@@ -146,6 +167,7 @@ export const adminChannelRoutes: FastifyPluginAsync = async (fastify) => {
       tags: ['AdminChannels'],
       summary: '禁用渠道',
       security: authSecurity,
+      params: channelIdParamsSchema,
       response: { 200: apiResponseSchema(successSchema) }
     },
     preHandler: fastify.authenticateAdmin
