@@ -17,7 +17,8 @@ function readNumber (name: string, fallback: number): number {
 }
 
 export const config = {
-  port: readNumber('PORT', 3000),
+  // 本地开发模式下默认监听 8010，可通过环境变量 PORT 覆盖。
+  port: readNumber('PORT', 8010),
   jwtSecret: process.env.JWT_SECRET || 'manager-app-admin-api-dev-secret',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   mysql: {
