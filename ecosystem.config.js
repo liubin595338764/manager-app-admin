@@ -1,7 +1,7 @@
 /**
  * PM2 进程配置：
  * - 仅管理 API 服务
- * - 使用已构建产物启动（apps/api/dist/server.js）
+ * - 使用已构建产物启动（apps/api/dist/src/server.js）
  * - 生产环境端口固定为 8010
  */
 module.exports = {
@@ -12,7 +12,7 @@ module.exports = {
       // 在仓库根目录执行，script 使用相对根目录路径。
       cwd: __dirname,
       // 启动 API 编译后的入口文件。
-      script: 'apps/api/dist/server.js',
+      script: 'apps/api/dist/src/server.js',
       // API 服务建议使用单进程 fork 模式。
       exec_mode: 'fork',
       instances: 1,

@@ -7,7 +7,7 @@
     "build": "tsc",
     "build:ts": "tsc",
     "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "test": "pnpm run build && node --test dist/test/**/*.test.js"
   },
   "keywords": [
