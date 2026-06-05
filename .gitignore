@@ -9,5 +9,5 @@ apps/*/dist
 apps/*/node_modules
 
 # local env files
-# .env
-# apps/*/.env
+.env
+apps/*/.env
